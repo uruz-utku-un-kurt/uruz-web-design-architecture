@@ -1,4 +1,4 @@
-# `banner-card.css`
+# Afiş Kartı · `banner-card.css`
 
 ## 1. Bileşen Tanımı
 
