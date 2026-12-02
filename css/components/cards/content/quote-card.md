@@ -147,7 +147,7 @@ Bileşenin kullandığı merkezi tasarım değişkenleri ve görsel özellikleri
 | Kaynak yazı boyutu | `--font-size-base` |
 | Yazı kalınlığı | `--font-weight-regular` |
 | Satır yüksekliği | `--line-height-heading` |
-| Harf aralığı | `--letter-spacing-tight` |
+| Harf aralığı | `--letter-spacing-normal` |
 
 **Bileşene özgü ölçüler:**
 
