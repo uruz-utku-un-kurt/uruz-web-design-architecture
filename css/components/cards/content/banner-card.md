@@ -162,9 +162,9 @@ Bileşenin kullandığı merkezi tasarım değişkenleri ve görsel özellikleri
 
 | Özellik | Değer / Değişken |
 |---|---|
-| Başlık rengi | `--color-2` |
-| Alternatif başlık rengi | `--color-6` |
-| Açıklama rengi | `--color-3` |
+| Başlık rengi | `--color-` |
+| Alternatif başlık rengi | `--color-` |
+| Açıklama rengi | `--color-` |
 | Alt çizgi rengi | `--color-line` |
 | Yazı tipi | `--font-family-base` |
 | Birincil başlık boyutu | `--font-size-4xl` |
