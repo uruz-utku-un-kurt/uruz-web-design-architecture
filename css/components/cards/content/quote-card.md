@@ -3,7 +3,7 @@
 **Component:** `quote-card`  
 **Project:** The Kurt's Path  
 **Category:** Card  
-**Author:** Uruz · Utku Ün · Kurt  
+**Author:** Uruz Web Design Architecture  
 **Created:** 2026-12-01  
 **Version:** 1.0.0
 
