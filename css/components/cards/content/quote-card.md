@@ -1,9 +1,9 @@
 # Alıntı Kartı · `quote-card.css`
 
 **Component:** `quote-card`  
-**Project:** The Kurt's Path  
+**Project:** Uruz - Web Design Architecture    
 **Category:** Card  
-**Author:** Uruz - Web Design Architecture  
+**Author:** Uruz · Utku Ün · Kurt  
 **Created:** 2026-12-01  
 **Version:** 1.0.0
 
