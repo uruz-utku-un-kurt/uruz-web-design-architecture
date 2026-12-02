@@ -71,7 +71,7 @@ Bileşen, alıntı alanının çerçevesini ve içeriklerine ait tipografik biç
 
 **Sorumlulukları:**
 - Metnin maksimum genişliğini `780px` ile sınırlandırmak.
-- Metin rengini `--color-2` değişkeninden almak.
+- Metin rengini `--color-` değişkeninden almak.
 - Yazı boyutunu `--font-size-xl` değişkeninden almak.
 - Yazı kalınlığını `--font-weight-regular` değişkeninden almak.
 - Satır yüksekliği ve harf aralığını düzenlemek.
