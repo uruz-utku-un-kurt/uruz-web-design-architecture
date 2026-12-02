@@ -1,121 +1,210 @@
 # Afiş Kartı · `banner-card.css`
 
+**Component:** `banner-card`  
+**Project:** Uruz Web Design Architecture  
+**Category:** Card  
+**Author:** Uruz · Utku Ün · Kurt  
+**Created:** 2026-10-28  
+**Version:** 1.0.0
+
+---
+
 ## 1. Bileşen Tanımı
 
-`banner-card`, içerikleri görsel ve yapısal açıdan düzenleyen, kendi boyutlandırma, boşluk ve tipografi özelliklerini yöneten bir içerik bileşenidir.
+`banner-card`, başlık ve açıklama içeriklerini afiş düzeninde sunmak için oluşturulmuş bağımsız bir kart bileşenidir.
 
-Başlık, açıklama ve dekoratif alt çizgi gibi alt bileşenleri barındırabilir.
+Başlık ve açıklama alanlarının tipografik görünümünü düzenler. İsteğe bağlı alt çizgi görünümüyle içerik bölümlerini görsel olarak birbirinden ayırabilir.
 
-## 2. Sorumluluklar
+## 2. Amaç ve Kullanım Alanları
 
-`banner-card` aşağıdaki görsel ve yapısal özelliklerden sorumludur:
+Bileşenin hangi amaçlarla ve hangi durumlarda kullanılabileceği açıklanır.
 
-### 2.1. Boyutlandırma
-- Genişlik ve yükseklik.
-- Minimum ve maksimum boyutlar.
-- Kutu boyutlandırma davranışı.
+**Temel kullanım amacı:**
 
-### 2.2. Boşluk Yönetimi
-- İç boşluklar (`padding`).
-- Dış boşluklar (`margin`).
+- Başlık ve açıklama içeriklerini belirgin bir tipografik düzende sunmak.
 
-### 2.3. Tipografi Yönetimi
-- Yazı tipi ailesi (`font-family`).
-- Yazı rengi (`color`).
-- Yazı boyutu (`font-size`).
-- Yazı kalınlığı (`font-weight`).
-- Harf aralığı (`letter-spacing`).
-- Satır yüksekliği (`line-height`).
+**Kullanım alanları:**
+- Sayfa giriş başlıkları.
+- İçerik bölüm başlıkları.
+- Tanıtım ve açıklama alanları.
+- Afiş biçiminde düzenlenen metin içerikleri.
 
-## 3. Alt Bileşenler
+## 3. Mimari Yapı ve Sorumluluklar
 
-`banner-card` aşağıdaki alt bileşenleri destekler:
+Bileşen, kendi içerisinde başlık ve açıklama alanlarının görsel biçimlendirmesini yönetir.
 
-### 3.1. Banner Title
-Kartın ana başlığını temsil eder.
+### 3.1. Başlık ve Açıklama Yönetimi
 
-Sorumlulukları:
-- Başlık metninin görsel hiyerarşisi.
-- Başlık tipografisi.
-- Başlık metninin biçimlendirilmesi.
+- Başlık metninin rengini ve tipografik özelliklerini belirler.
+- Başlık için birincil ve ikincil boyut seçenekleri sunar.
+- Açıklama metninin rengini ve tipografik özelliklerini belirler.
+- Açıklama için birincil ve ikincil boyut seçenekleri sunar.
+- Metinlerin maksimum genişliğini sınırlandırır.
 
-### 3.2. Banner Description
-Kartın açıklama veya bilgilendirme metnini temsil eder.
+### 3.2. Görsel Çerçeve Yönetimi
 
-Sorumlulukları:
-- Açıklama metninin tipografisi.
-- Metin okunabilirliği.
-- Başlık ile açıklama arasındaki görsel hiyerarşi.
+- Ana bileşenin dış ve iç boşluklarını sıfırlar.
+- İsteğe bağlı alt çizgi görünümünü oluşturur.
+- Alt çizginin rengini ve maksimum genişliğini belirler.
+- Bileşenin temel yazı tipini merkezi tasarım değişkeninden alır.
 
-### 3.3. Banner Underline
-Kartın alt çizgi dekorasyonunu temsil eder.
+## 4. Alt Bileşenler ve Sınıf Yapısı
 
-Sorumlulukları:
-- Kartın alt bölümünde görsel ayraç oluşturmak.
-- Kartın görsel bütünlüğünü desteklemek.
-- İçerik grupları arasında görsel vurgu sağlamak.
-
-## 4. İsimlendirme Standardı
-
-Bileşen ve alt bileşenlerinde aşağıdaki CSS sınıf isimleri kullanılır:
-
-| Sınıf | Açıklama |
+| CSS Class | Görevi |
 |---|---|
-| `.banner-card` | Ana kart bileşeni |
-| `.banner-title` | Başlık bileşeni |
-| `.banner-description` | Açıklama bileşeni |
-| `.banner-underline` | Alt çizgi dekorasyonu |
-
-Görsel varyasyonlar için aşağıdaki yardımcı sınıflar kullanılır:
-
-| Sınıf | Açıklama |
-|---|---|
+| `.banner-card` | Ana bileşen |
+| `.banner-underline` | Alt çizgi varyasyonu |
+| `.banner-title` | Başlık alanı |
+| `.banner-soft-title` | Alternatif başlık rengi |
 | `.primary-banner-title` | Birincil başlık görünümü |
 | `.secondary-banner-title` | İkincil başlık görünümü |
+| `.banner-description` | Açıklama alanı |
 | `.primary-banner-description` | Birincil açıklama görünümü |
 | `.secondary-banner-description` | İkincil açıklama görünümü |
-| `.banner-soft-title` | Başlık içerisinde ikincil görsel vurgu |
 
-## 5. Kullanım Standardı
+### 4.1. Banner Title
 
-- `banner-card`, sayfa içerisinde bağımsız bir içerik bloğu oluşturmak için kullanılır.
-- Başlık ve açıklama bileşenleri ihtiyaca göre birlikte veya ayrı kullanılabilir.
-- **Alt çizgi dekorasyonu isteğe bağlıdır.**
+**Görevi:** Bileşen içerisindeki başlık metnini biçimlendirmek.
 
-Örnek kullanım:
+**Sorumlulukları:**
+- Başlık metninin maksimum genişliğini `680px` ile sınırlandırmak.
+- Başlık rengini belirlemek.
+- Başlık boyutunu ve ağırlığını varyasyon sınıflarıyla düzenlemek.
+- Satır yüksekliği ve harf aralığını belirlemek.
+
+### 4.2. Banner Description
+
+**Görevi:** Bileşen içerisindeki açıklama metnini biçimlendirmek.
+
+**Sorumlulukları:**
+- Açıklama metninin maksimum genişliğini `780px` ile sınırlandırmak.
+- Açıklama rengini belirlemek.
+- Açıklamanın alt iç boşluğunu `20px` olarak belirlemek.
+- Birincil ve ikincil tipografik görünüm seçenekleri sunmak.
+
+### 4.3. Banner Underline
+
+**Görevi:** Bileşenin alt kısmında dekoratif bir çizgi oluşturmak.
+
+**Sorumlulukları:**
+- `::after` sözde elementi aracılığıyla çizgi oluşturmak.
+- Çizgiyi bileşenin alt kısmına konumlandırmak.
+- Çizgi genişliğini en fazla `780px` ile sınırlandırmak.
+- Çizgi rengini `--color-line` değişkeninden almak.
+
+## 5. Temel Kullanım
+
+Bileşenin HTML içerisinde bağımsız olarak nasıl oluşturulacağı gösterilir.
+
+### 5.1. HTML Yapısı
 
 ```html
-<section class="banner-card banner-underline">
+<section class="banner-card">
 
     <h1 class="banner-title primary-banner-title">
-        Başlık
+        Sayfa Başlığı
     </h1>
 
     <p class="banner-description primary-banner-description">
-        Açıklama metni.
+        Sayfa veya bölüm hakkında açıklayıcı metin.
     </p>
 
 </section>
 ```
 
-## 6. Tasarım İlkeleri
+Alt çizgi varyasyonu için:
 
-- Kart kendi görsel sunumundan sorumludur.
-- İçerik hiyerarşisi başlık ve açıklama bileşenleriyle sağlanır.
-- Alt çizgi dekoratif bir özelliktir ve içerik düzenini etkilememelidir.
-- Tipografik özellikler merkezi tasarım değişkenleriyle uyumlu olmalıdır.
-- Duyarlı tasarım kuralları kartın kullanılacağı ekran boyutlarına göre uygulanmalıdır.
-- **Kart, dış yerleşim ve konumlandırma sorumluluklarını shell bileşenlerine bırakmalıdır.**
+```html
+<section class="banner-card banner-underline">
 
-## 7. Kapsam Dışı Sorumluluklar
+    <h1 class="banner-title secondary-banner-title">
+        Bölüm Başlığı
+    </h1>
 
-`banner-card` aşağıdaki işlemlerden sorumlu değildir:
+    <p class="banner-description secondary-banner-description">
+        Bölüm hakkında açıklayıcı metin.
+    </p>
 
-- Sayfa genelindeki yerleşim düzeni.
-- İçeriklerin yatay veya dikey hizalanması.
-- Grid ve Flexbox tabanlı dış yerleşim mimarisi.
-- Sayfa genelindeki responsive yerleşim kararları.
-- İçerik verilerinin yönetimi.
-- Sayfa navigasyonu ve yönlendirme işlemleri.
+</section>
+```
 
-Bu sorumluluklar ilgili shell, sayfa veya işlevsel bileşenler tarafından yönetilir.
+### 5.2. Kullanım Kuralları
+
+- Ana bileşen `.banner-card` sınıfıyla oluşturulur.
+- Başlık alanında `.banner-title` kullanılır.
+- Açıklama alanında `.banner-description` kullanılır.
+- Başlık ve açıklama varyasyonları ilgili sınıflarla belirlenir.
+- `.banner-soft-title`, başlıkla birlikte alternatif renk görünümü için kullanılabilir.
+- `.banner-underline`, ana bileşene eklenerek alt çizgi görünümünü etkinleştirir.
+- Başlık ve açıklama alanlarının birlikte kullanılması zorunlu değildir.
+
+## 6. Yerleşim ve Mimari İlişki
+
+Bileşenin sayfa içerisindeki konumlandırılması ve diğer bağımsız mimari parçalarla ilişkisi açıklanır.
+
+**Yerleşim sorumluluğu:**
+
+`banner-card`, kendi başlık ve açıklama alanlarının görsel biçimlendirmesinden sorumludur. Dış yerleşim, hizalama ve içerik gruplandırma işlemleri ilgili Shell bileşenlerine bırakılır.
+
+**Bağımsızlık:**
+
+`banner-card`, başka bir card veya shell bileşenine zorunlu bağımlılık taşımaz. Kendi HTML yapısıyla bağımsız olarak kullanılabilir.
+
+**Birlikte kullanım:**
+
+İhtiyaç duyulduğunda `column-shell` gibi Shell bileşenleriyle birlikte kullanılabilir. Shell bileşenleri dış yerleşimi düzenler; `banner-card` ise kendi görsel sorumluluğunu korur.
+
+Bu kullanım zorunlu bir bağımlılık değildir.
+
+## 7. Tasarım Sistemi ve Görsel Standartlar
+
+Bileşenin kullandığı merkezi tasarım değişkenleri ve görsel özellikleri açıklanır.
+
+| Özellik | Değer / Değişken |
+|---|---|
+| Başlık rengi | `--color-2` |
+| Alternatif başlık rengi | `--color-6` |
+| Açıklama rengi | `--color-3` |
+| Alt çizgi rengi | `--color-line` |
+| Yazı tipi | `--font-family-base` |
+| Birincil başlık boyutu | `--font-size-4xl` |
+| İkincil başlık boyutu | `--font-size-3xl` |
+| Birincil açıklama boyutu | `--font-size-lg` |
+| İkincil açıklama boyutu | `--font-size-base` |
+| Başlık yazı kalınlığı | `--font-weight-bold` |
+| Açıklama yazı kalınlığı | `--font-weight-regular` |
+| Başlık satır yüksekliği | `--line-height-heading` |
+| Açıklama satır yüksekliği | `--line-height-normal` |
+| Başlık harf aralığı | `--letter-spacing-tight` |
+| Açıklama harf aralığı | `--letter-spacing-wide` |
+
+**Bileşene özgü ölçüler:**
+
+| Özellik | Değer |
+|---|---:|
+| Başlık maksimum genişliği | `680px` |
+| Açıklama maksimum genişliği | `780px` |
+| Alt çizgi maksimum genişliği | `780px` |
+| Açıklama alt iç boşluğu | `20px` |
+| Alt çizgi kalınlığı | `1px` |
+
+## 8. Kapsam Dışı Sorumluluklar ve Tasarım İlkeleri
+
+**Kapsam dışı sorumluluklar:**
+- Sayfa genelindeki yerleşim ve konumlandırma.
+- Dış içerik gruplandırması ve hizalama.
+- Diğer bağımsız bileşenlerin yönetimi.
+- Sayfa navigasyonu ve yönlendirme.
+
+**Tasarım ilkeleri:**
+- Bağımsız ve yeniden kullanılabilir olmalıdır.
+- Kendi görsel sorumluluk sınırlarını korumalıdır.
+- Merkezi tasarım değişkenleriyle uyumlu olmalıdır.
+- Başka bileşenlerin varlığına zorunlu olarak bağlı olmamalıdır.
+- Dış yerleşim sorumluluklarını ilgili Shell bileşenlerine bırakmalıdır.
+
+## 9. Sürüm Geçmişi
+
+| Version | Date | Description |
+|---|---|---|
+| 1.0.0 | 2026-11-01 | İlk sürüm |
