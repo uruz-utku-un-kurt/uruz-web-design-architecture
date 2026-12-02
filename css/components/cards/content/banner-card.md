@@ -1,7 +1,7 @@
 # Afiş Kartı · `banner-card.css`
 
 **Component:** `banner-card`  
-**Project:** Uruz Web Design Architecture  
+**Project:** Uruz - Web Design Architecture  
 **Category:** Card  
 **Author:** Uruz · Utku Ün · Kurt  
 **Created:** 2026-10-28  
