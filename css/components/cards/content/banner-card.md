@@ -68,7 +68,7 @@ Bileşen, kendi içerisinde başlık ve açıklama alanlarının görsel biçiml
 
 **Sorumlulukları:**
 - Başlık metninin maksimum genişliğini `680px` ile sınırlandırmak.
-- Başlık rengini belirlemek.
+- Başlık rengini --color- değişkeninden almak.
 - Başlık boyutunu ve ağırlığını varyasyon sınıflarıyla düzenlemek.
 - Satır yüksekliği ve harf aralığını belirlemek.
 
@@ -78,7 +78,7 @@ Bileşen, kendi içerisinde başlık ve açıklama alanlarının görsel biçiml
 
 **Sorumlulukları:**
 - Açıklama metninin maksimum genişliğini `780px` ile sınırlandırmak.
-- Açıklama rengini belirlemek.
+- Açıklama rengini --color- değişkeninden almak.
 - Açıklamanın alt iç boşluğunu `20px` olarak belirlemek.
 - Birincil ve ikincil tipografik görünüm seçenekleri sunmak.
 
