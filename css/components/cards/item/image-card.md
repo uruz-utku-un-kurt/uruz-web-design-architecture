@@ -11,94 +11,104 @@
 
 ## 1. Bileşen Tanımı
 
-`image-card`, görselleri belirlenen alan içerisinde görüntülemek ve isteğe bağlı olarak kutu biçiminde görsel bir çerçeveyle sunmak için oluşturulmuş bağımsız bir bileşendir.
+`image-card`, görselleri belirlenen alan içerisinde görüntülemek ve farklı görsel sunum seçenekleriyle biçimlendirmek için oluşturulmuş bağımsız bir Item Card bileşenidir.
 
-Temel yapısı görselin bulunduğu alanı kaplamasını ve taşan içeriğin gizlenmesini sağlar. Farklı sınıf kombinasyonlarıyla çerçeveli, arka planlı ve etkileşimli görsel kartları oluşturulabilir.
+Temel yapısı görselin bulunduğu alanı kaplamasını ve taşan içeriğin gizlenmesini sağlar. İsteğe bağlı sınıflarla çerçeveli, arka planlı veya etkileşimli bir kutu görünümü kazanabilir.
 
 ## 2. Amaç ve Kullanım Alanları
 
-**Temel kullanım amacı:**
+Bileşenin temel amacı, görselleri ortak bir yapı üzerinden farklı görsel sunum biçimleriyle kullanabilmektir.
 
-Görselleri ortak bir boyutlandırma ve sunum yapısı içerisinde düzenlemek.
+**Temel kullanım amacı:**
+- Görselleri belirlenen alan içerisinde görüntülemek.
+- Görsel sunumuna ait çerçeve ve arka plan seçenekleri sağlamak.
+- İsteğe bağlı hover efektiyle etkileşimli görünüm oluşturmak.
 
 **Kullanım alanları:**
-- Sayfa içerisinde görsel sunumu.
 - Proje ve çalışma görselleri.
-- Portfolyo görselleri.
-- Çerçeveli görsel alanları.
-- Üzerine gelindiğinde hareket efekti gösteren görsel kartları.
+- Görsel içerik kartları.
+- Fotoğraf ve illüstrasyon sunumları.
+- Bağlantılı veya etkileşimli görsel alanları.
+- Sayfa içerisindeki görsel grupları.
 
 ## 3. Mimari Yapı ve Sorumluluklar
 
-Bileşen, görsel alanının temel boyutlandırmasını ve görsel sunumuna ait biçimlendirmeleri yönetir.
+Bileşen, görsel alanının boyutlandırılmasını, taşan içeriğin kontrolünü ve görsel sunumuna ait biçimlendirmeleri yönetir.
 
 ### 3.1. Temel Görsel Alanı
 
-- Bulunduğu alanın genişliğini ve yüksekliğini tamamen kaplar.
+- Genişliği ve yüksekliği bulunduğu alanı tamamen kaplayacak şekilde tanımlar.
 - Minimum genişlik ve yükseklik değerlerini sıfırlar.
-- Taşan içeriği gizler.
+- Alan dışına taşan içeriği gizler.
 
-### 3.2. Kutu Görünümü ve Efektler
+### 3.2. Görsel Sunum Varyasyonları
 
-- Görselin çevresinde kenarlık oluşturur.
-- İç boşluk, köşe yuvarlatma ve gölge uygular.
+- Kutu görünümü için kenarlık, iç boşluk, köşe yuvarlama ve gölge uygular.
 - İsteğe bağlı arka plan rengi sağlar.
-- Etkileşimli varyasyonda hover durumunda yukarı yönlü hareket efekti uygular.
+- Etkileşimli kullanımda hover durumuna ait görsel değişiklikleri uygular.
 
-### 3.3. Görselin Sunumu
+### 3.3. Görsel İçeriği
 
-- Görseli kapsayıcı alanın genişlik ve yüksekliğine göre boyutlandırır.
-- `object-fit: contain` ile görselin en-boy oranını koruyarak alan içerisinde gösterilmesini sağlar.
+- İçerisindeki `img` elementini blok düzeyinde görüntüler.
+- Görselin genişliğini ve yüksekliğini bulunduğu alanı kaplayacak şekilde ayarlar.
+- `object-fit: contain` ile görselin en-boy oranını koruyarak tamamının görünmesini sağlar.
 
 ## 4. Alt Bileşenler ve Sınıf Yapısı
 
 | CSS Class | Görevi |
 |---|---|
 | `.image-card` | Ana bileşen |
-| `.image-box` | Kutu görünümü varyasyonu |
-| `.image-box-bg` | Kutuya arka plan rengi ekler |
-| `.image-box-effect` | Kutuya hover efekti ekler |
-| `.image-card img` | Görselin boyutlandırılmasını ve sunumunu yönetir |
+| `.image-box` | Çerçeveli kutu görünümünü sağlar |
+| `.image-box-bg` | Kutu görünümüne arka plan rengi ekler |
+| `.image-box-effect` | Hover etkileşimini etkinleştirir |
+| `.image-card img` | Görsel elementinin boyutlandırılmasını ve sunumunu yönetir |
 
-### 4.1. Kutu Görünümü · Image Box
+### 4.1. Temel Bileşen · Base
 
-**Görevi:** Görsel kartına çerçeveli kutu görünümü kazandırmak.
+**Sınıf:** `.image-card`
 
-**Sorumlulukları:**
-- `10px` iç boşluk oluşturmak.
-- Marka renginde `1px` kenarlık uygulamak.
-- `5px` köşe yuvarlatması sağlamak.
-- Marka rengini kullanan kutu gölgesi oluşturmak.
-- Varsayılan olarak şeffaf arka plan kullanmak.
-
-### 4.2. Arka Plan · Image Box Background
-
-**Görevi:** Kutu görünümüne arka plan rengi eklemek.
+**Görevi:** Görselin görüntüleneceği temel alanı oluşturur.
 
 **Sorumlulukları:**
-- `--color-image-box-bg` değişkenini arka plan rengi olarak kullanmak.
+- `width: 100%` ve `height: 100%` ile bulunduğu alanı kaplar.
+- `min-width: 0` ve `min-height: 0` ile minimum boyut kısıtlamalarını sıfırlar.
+- `overflow: hidden` ile alan dışına taşan içeriği gizler.
 
-**Kullanım koşulu:** `.image-box` ile birlikte kullanılmalıdır.
+### 4.2. Kutu Görünümü · Box Variant
 
-### 4.3. Etkileşimli Kutu · Image Box Effect
+**Sınıf:** `.image-box`
 
-**Görevi:** Kutu görünümüne hover animasyonu eklemek.
-
-**Sorumlulukları:**
-- `transform` ve `border-color` özelliklerinde geçiş efekti uygulamak.
-- Hover durumunda kartı `-2px` yukarı taşımak.
-- Hover durumunda kenarlık rengini `--color-brand` olarak belirlemek.
-
-**Kullanım koşulu:** `.image-box` ile birlikte kullanılmalıdır.
-
-### 4.4. Görsel · Image
-
-**Görevi:** Kart içerisindeki görselin boyutlandırılmasını ve sunumunu sağlamak.
+**Görevi:** Temel görsel alanına çerçeveli kutu görünümü kazandırır.
 
 **Sorumlulukları:**
-- `display: block` kullanmak.
-- Genişliği ve yüksekliği kapsayıcı alanın tamamına yaymak.
-- `object-fit: contain` ile görselin oranlarını korumak.
+- `box-sizing: border-box` uygular.
+- `10px` iç boşluk oluşturur.
+- Marka rengini kullanan `1px` kenarlık ekler.
+- `5px` köşe yuvarlama uygular.
+- Şeffaf arka plan ve gölge tanımlar.
+
+### 4.3. Arka Plan Varyasyonu · Background Variant
+
+**Sınıf:** `.image-box-bg`
+
+**Görevi:** Kutu görünümüne arka plan rengi ekler.
+
+**Sorumlulukları:**
+- `--color-image-box-bg` değişkenini arka plan rengi olarak kullanır.
+- `.image-box` sınıfıyla birlikte çalışır.
+
+### 4.4. Etkileşimli Kutu · Effect Variant
+
+**Sınıf:** `.image-box-effect`
+
+**Görevi:** Kutu görünümüne hover etkileşimi ekler.
+
+**Sorumlulukları:**
+- Dönüşüm ve kenarlık rengi için geçiş tanımlar.
+- Hover durumunda kenarlık ve gölge rengini değiştirir.
+- Kartı `2px` yukarı taşır.
+
+Bu varyasyon `.image-box` sınıfıyla birlikte kullanılır.
 
 ## 5. Temel Kullanım
 
@@ -128,7 +138,7 @@ Bileşen, görsel alanının temel boyutlandırmasını ve görsel sunumuna ait 
 </div>
 ```
 
-### 5.3. Arka Planlı Kutu
+### 5.3. Arka Planlı Kutu Görünümü
 
 ```html
 <div class="image-card image-box image-box-bg">
@@ -141,7 +151,7 @@ Bileşen, görsel alanının temel boyutlandırmasını ve görsel sunumuna ait 
 </div>
 ```
 
-### 5.4. Etkileşimli Kutu
+### 5.4. Etkileşimli Kutu Görünümü
 
 ```html
 <div class="image-card image-box image-box-effect">
@@ -157,29 +167,34 @@ Bileşen, görsel alanının temel boyutlandırmasını ve görsel sunumuna ait 
 ### 5.5. Kullanım Kuralları
 
 - Ana bileşen için `.image-card` sınıfı kullanılır.
-- Görsel, bileşen içerisinde bir `img` elementiyle tanımlanır.
-- Kutu görünümü için `.image-box` eklenir.
-- Arka plan görünümü için `.image-box-bg`, `.image-box` ile birlikte kullanılır.
-- Hover efekti için `.image-box-effect`, `.image-box` ile birlikte kullanılır.
-- Görselin açıklayıcı alternatif metni `alt` niteliğiyle belirtilir.
+- Görsel, bileşenin içerisinde bir `img` elementiyle tanımlanır.
+- Kutu görünümü isteniyorsa `.image-box` eklenir.
+- Arka plan rengi isteniyorsa `.image-box-bg`, `.image-box` ile birlikte kullanılır.
+- Hover etkileşimi isteniyorsa `.image-box-effect`, `.image-box` ile birlikte kullanılır.
+- Varyasyon sınıfları ihtiyaç doğrultusunda birleştirilebilir.
+- Görselin açıklaması için `alt` niteliği kullanılmalıdır.
 
 ## 6. Yerleşim ve Mimari İlişki
 
 **Yerleşim sorumluluğu:**
 
-`image-card`, kendi görsel alanının boyutlandırılmasını ve görselin bu alan içerisindeki sunumunu yönetir.
+`image-card`, kendi görsel alanının boyutlandırılmasından ve görselin bu alan içerisindeki sunumundan sorumludur.
 
-Bileşenin genişlik ve yüksekliği `100%` olarak tanımlandığı için kullanılabilir alanın boyutları dış kapsayıcı tarafından belirlenir. Özellikle yüksekliğin doğru hesaplanabilmesi için üst kapsayıcıda uygun bir yükseklik tanımlanmalıdır.
+Ancak sayfa içerisindeki dış konumlandırma, hizalama ve içerik gruplandırmasını yönetmez. Bu sorumluluk ilgili Shell bileşenlerine bırakılır.
+
+Bileşenin `width: 100%` ve `height: 100%` değerleri kullandığı unutulmamalıdır. Bu nedenle görsel alanının boyutları, bulunduğu dış yerleşim tarafından belirlenmelidir.
 
 **Bağımsızlık:**
 
-`image-card`, başka bir card veya shell bileşenine zorunlu bağımlılık taşımaz.
+`image-card`, başka bir Card veya Shell bileşenine zorunlu bağımlılık taşımaz.
+
+Kendi HTML yapısı ve CSS sınıflarıyla bağımsız olarak kullanılabilir.
 
 **Birlikte kullanım:**
 
-İhtiyaç duyulduğunda dış yerleşim, hizalama ve içerik gruplandırma işlemleri bağımsız Shell bileşenleri aracılığıyla gerçekleştirilebilir.
+İhtiyaç duyulduğunda `column-shell`, `row-shell` veya diğer uygun Shell bileşenleriyle birlikte kullanılabilir.
 
-Shell bileşenleri, `image-card` bileşeninin zorunlu bir parçası değildir.
+Bu kullanım, bileşenin zorunlu bir bağımlılığı değildir. Shell bileşenleri dış yerleşimi, `image-card` ise kendi görsel alanını yönetir.
 
 ## 7. Tasarım Sistemi ve Görsel Standartlar
 
@@ -188,43 +203,49 @@ Bileşen, merkezi tasarım değişkenlerinden yararlanır.
 | Özellik | Değer / Değişken |
 |---|---|
 | Kenarlık rengi | `--color-brand` |
+| Hover kenarlık rengi | `--color-brand-2` |
 | Kutu arka planı | `--color-image-box-bg` |
+
+**Bileşene özgü ölçüler:**
+
+| Özellik | Değer |
+|---|---|
 | Genişlik | `100%` |
 | Yükseklik | `100%` |
 | Minimum genişlik | `0` |
 | Minimum yükseklik | `0` |
-| İç boşluk | `10px` |
+| Kutu iç boşluğu | `10px` |
 | Kenarlık kalınlığı | `1px` |
-| Köşe yuvarlatma | `5px` |
-| Kutu gölgesi | `0 3px 8px var(--color-brand)` |
-| Görsel yerleşimi | `object-fit: contain` |
+| Köşe yuvarlama | `5px` |
+| Kutu gölgesi | `0 3px 8px` |
 | Hover hareketi | `translateY(-2px)` |
-| Geçiş süresi | `0.2s ease` |
+| Geçiş süresi | `0.2s` |
+| Görsel yerleşimi | `object-fit: contain` |
 
 **Görsel standartları:**
 
-- Görsel, kapsayıcı alanın genişliğini ve yüksekliğini kaplar.
-- `contain` kullanımı görselin en-boy oranını korur.
-- Görselin kapsayıcı alanı tamamen doldurması, görselin kırpılacağı anlamına gelmez; boş alan kalabilir.
+- Görsel, bulunduğu alanın genişliğini ve yüksekliğini kaplar.
+- `object-fit: contain`, görselin en-boy oranını korur ve tamamının görünmesini sağlar.
+- Görselin oranı ile kapsayıcı alanın oranı farklı olduğunda boş alanlar oluşabilir.
+- `overflow: hidden`, kapsayıcı sınırlarının dışına taşan içeriği gizler.
 
 ## 8. Kapsam Dışı Sorumluluklar ve Tasarım İlkeleri
 
 **Kapsam dışı sorumluluklar:**
 - Sayfa genelindeki yerleşim ve konumlandırma.
 - Dış içerik gruplandırması ve hizalama.
-- Görselin kaynak dosyasını yönetmek veya yüklemek.
-- Görsel içeriğini düzenlemek veya kırpmak.
+- Görsel dosyalarının yönetimi veya yüklenmesi.
+- Görsel içeriklerin otomatik seçilmesi.
 - Diğer bağımsız bileşenlerin yönetimi.
 - Sayfa navigasyonu ve yönlendirme.
-- Üst kapsayıcının yüksekliğini belirlemek.
 
 **Tasarım ilkeleri:**
 - Bağımsız ve yeniden kullanılabilir olmalıdır.
 - Kendi sorumluluk sınırlarını korumalıdır.
 - Merkezi tasarım değişkenleriyle uyumlu olmalıdır.
+- Görsel sunum varyasyonları temel yapıdan bağımsız biçimde seçilebilmelidir.
 - Başka bileşenlerin varlığına zorunlu olarak bağlı olmamalıdır.
 - Dış yerleşim sorumluluklarını ilgili Shell bileşenlerine bırakmalıdır.
-- Görsel sunumuna ait varyasyonlar sınıf kombinasyonlarıyla yönetilmelidir.
 
 ## 9. Sürüm Geçmişi
 
